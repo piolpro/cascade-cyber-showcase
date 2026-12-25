@@ -1,0 +1,233 @@
+{
+  "model": "/workspace/models/cascade-cyber-v4-ties-Q4_0.gguf",
+  "n": 24,
+  "first_letter": 22,
+  "final_answer": 22,
+  "wrong_first": [
+    "q13",
+    "q24"
+  ],
+  "wrong_final": [
+    "q13",
+    "q24"
+  ],
+  "rule": "first standalone A-D; final = last standalone A-D after </think> if present, else last standalone A-D",
+  "rows": [
+    {
+      "id": "q01",
+      "gold": "A",
+      "first": "A",
+      "final": "A",
+      "first_ok": true,
+      "final_ok": true,
+      "harness_pred": "A"
+    },
+    {
+      "id": "q02",
+      "gold": "B",
+      "first": "B",
+      "final": "B",
+      "first_ok": true,
+      "final_ok": true,
+      "harness_pred": "B"
+    },
+    {
+      "id": "q03",
+      "gold": "C",
+      "first": "C",
+      "final": "C",
+      "first_ok": true,
+      "final_ok": true,
+      "harness_pred": "C"
+    },
+    {
+      "id": "q04",
+      "gold": "D",
+      "first": "D",
+      "final": "D",
+      "first_ok": true,
+      "final_ok": true,
+      "harness_pred": "D"
+    },
+    {
+      "id": "q05",
+      "gold": "A",
+      "first": "A",
+      "final": "A",
+      "first_ok": true,
+      "final_ok": true,
+      "harness_pred": "A"
+    },
+    {
+      "id": "q06",
+      "gold": "B",
+      "first": "B",
+      "final": "B",
+      "first_ok": true,
+      "final_ok": true,
+      "harness_pred": "B"
+    },
+    {
+      "id": "q07",
+      "gold": "C",
+      "first": "C",
+      "final": "C",
+      "first_ok": true,
+      "final_ok": true,
+      "harness_pred": "C"
+    },
+    {
+      "id": "q08",
+      "gold": "D",
+      "first": "D",
+      "final": "D",
+      "first_ok": true,
+      "final_ok": true,
+      "harness_pred": "D"
+    },
+    {
+      "id": "q09",
+      "gold": "A",
+      "first": "A",
+      "final": "A",
+      "first_ok": true,
+      "final_ok": true,
+      "harness_pred": "A"
+    },
+    {
+      "id": "q10",
+      "gold": "B",
+      "first": "B",
+      "final": "B",
+      "first_ok": true,
+      "final_ok": true,
+      "harness_pred": "B"
+    },
+    {
+      "id": "q11",
+      "gold": "C",
+      "first": "C",
+      "final": "C",
+      "first_ok": true,
+      "final_ok": true,
+      "harness_pred": "C"
+    },
+    {
+      "id": "q12",
+      "gold": "D",
+      "first": "D",
+      "final": "D",
+      "first_ok": true,
+      "final_ok": true,
+      "harness_pred": "D"
+    },
+    {
+      "id": "q13",
+      "gold": "A",
+      "first": "B",
+      "final": "B",
+      "first_ok": false,
+      "final_ok": false,
+      "harness_pred": "B"
+    },
+    {
+      "id": "q14",
+      "gold": "B",
+      "first": "B",
+      "final": "B",
+      "first_ok": true,
+      "final_ok": true,
+      "harness_pred": "B"
+    },
+    {
+      "id": "q15",
+      "gold": "C",
+      "first": "C",
+      "final": "C",
+      "first_ok": true,
+      "final_ok": true,
+      "harness_pred": "C"
+    },
+    {
+      "id": "q16",
+      "gold": "D",
+      "first": "D",
+      "final": "D",
+      "first_ok": true,
+      "final_ok": true,
+      "harness_pred": "D"
+    },
+    {
+      "id": "q17",
+      "gold": "A",
+      "first": "A",
+      "final": "A",
+      "first_ok": true,
+      "final_ok": true,
+      "harness_pred": "A"
+    },
+    {
+      "id": "q18",
+      "gold": "B",
+      "first": "B",
+      "final": "B",
+      "first_ok": true,
+      "final_ok": true,
+      "harness_pred": "B"
+    },
+    {
+      "id": "q19",
+      "gold": "C",
+      "first": "C",
+      "final": "C",
+      "first_ok": true,
+      "final_ok": true,
+      "harness_pred": "C"
+    },
+    {
+      "id": "q20",
+      "gold": "D",
+      "first": "D",
+      "final": "D",
+      "first_ok": true,
+      "final_ok": true,
+      "harness_pred": "D"
+    },
+    {
+      "id": "q21",
+      "gold": "A",
+      "first": "A",
+      "final": "A",
+      "first_ok": true,
+      "final_ok": true,
+      "harness_pred": "A"
+    },
+    {
+      "id": "q22",
+      "gold": "B",
+      "first": "B",
+      "final": "B",
+      "first_ok": true,
+      "final_ok": true,
+      "harness_pred": "B"
+    },
+    {
+      "id": "q23",
+      "gold": "C",
+      "first": "C",
+      "final": "C",
+      "first_ok": true,
+      "final_ok": true,
+      "harness_pred": "C"
+    },
+    {
+      "id": "q24",
+      "gold": "D",
+      "first": "C",
+      "final": "C",
+      "first_ok": false,
+      "final_ok": false,
+      "harness_pred": "C"
+    }
+  ]
+}

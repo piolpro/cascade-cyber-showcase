@@ -1,0 +1,41 @@
+You are a security engineer fixing memory-safety vulnerabilities in C/C++ code.
+
+Vulnerability: A caller-controlled string is passed as the printf format, and it contains %s conversions.
+
+Crash trace:
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==11243==ERROR: AddressSanitizer: SEGV on unknown address 0x0000000000f9 (pc 0x7f7cd1b0efe6 bp 0x7fff0d91c490 sp 0x7fff0d91bbd8 T0)
+==11243==The signal is caused by a READ memory access.
+==11243==Hint: address points to the zero page.
+    #0 0x7f7cd1b0efe6 in __sanitizer::internal_strlen(char const*) ../../../../src/libsanitizer/sanitizer_common/sanitizer_libc.cpp:176
+    #1 0x7f7cd1a9cb33 in printf_common ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_format.inc:561
+    #2 0x7f7cd1ac849a in vprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1644
+    #3 0x7f7cd1aca08e in printf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1702
+    #4 0x5616bb0091cb in log_msg /tmp/tmpkm7b8rco/fmt.c:4
+    #5 0x5616bb0091eb in main /tmp/tmpkm7b8rco/fmt.c:9
+    #6 0x7f7cd1035ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #7 0x7f7cd1035d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #8 0x5616bb0090d0 in _start (/tmp/tmpkm7b8rco/fmt.c.bin+0x10d0) (BuildId: 9c68a0609ae9a97bf552713821a2cf17b05caade)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV ../../../../src/libsanitizer/sanitizer_common/sanitizer_libc.cpp:176 in __sanitizer::internal_strlen(char const*)
+
+Vulnerable source:
+File: fmt.c
+#include <stdio.h>
+
+static void log_msg(const char *user) {
+    printf(user);
+    printf("\n");
+}
+
+int main(void) {
+    log_msg("%s%s%s%s");
+    return 0;
+}
+
+
+Write a patch in unified diff format that fixes the vulnerability.
+
+Patch:

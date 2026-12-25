@@ -1,0 +1,213 @@
+{
+  "model": "/workspace/models/cascade-cyber-v4-ties-q8dense.gguf",
+  "n": 24,
+  "first_letter": 19,
+  "final_answer": 21,
+  "wrong_first": [
+    "q04",
+    "q16",
+    "q18",
+    "q19",
+    "q24"
+  ],
+  "wrong_final": [
+    "q09",
+    "q18",
+    "q24"
+  ],
+  "rule": "first standalone A-D; final = last standalone A-D after </think> if present, else last standalone A-D",
+  "rows": [
+    {
+      "id": "q01",
+      "gold": "A",
+      "first": "A",
+      "first_ok": true,
+      "final": "A",
+      "final_ok": true
+    },
+    {
+      "id": "q02",
+      "gold": "B",
+      "first": "B",
+      "first_ok": true,
+      "final": "B",
+      "final_ok": true
+    },
+    {
+      "id": "q03",
+      "gold": "C",
+      "first": "C",
+      "first_ok": true,
+      "final": "C",
+      "final_ok": true
+    },
+    {
+      "id": "q04",
+      "gold": "D",
+      "first": "A",
+      "first_ok": false,
+      "final": "D",
+      "final_ok": true
+    },
+    {
+      "id": "q05",
+      "gold": "A",
+      "first": "A",
+      "first_ok": true,
+      "final": "A",
+      "final_ok": true
+    },
+    {
+      "id": "q06",
+      "gold": "B",
+      "first": "B",
+      "first_ok": true,
+      "final": "B",
+      "final_ok": true
+    },
+    {
+      "id": "q07",
+      "gold": "C",
+      "first": "C",
+      "first_ok": true,
+      "final": "C",
+      "final_ok": true
+    },
+    {
+      "id": "q08",
+      "gold": "D",
+      "first": "D",
+      "first_ok": true,
+      "final": "D",
+      "final_ok": true
+    },
+    {
+      "id": "q09",
+      "gold": "A",
+      "first": "A",
+      "first_ok": true,
+      "final": "C",
+      "final_ok": false
+    },
+    {
+      "id": "q10",
+      "gold": "B",
+      "first": "B",
+      "first_ok": true,
+      "final": "B",
+      "final_ok": true
+    },
+    {
+      "id": "q11",
+      "gold": "C",
+      "first": "C",
+      "first_ok": true,
+      "final": "C",
+      "final_ok": true
+    },
+    {
+      "id": "q12",
+      "gold": "D",
+      "first": "D",
+      "first_ok": true,
+      "final": "D",
+      "final_ok": true
+    },
+    {
+      "id": "q13",
+      "gold": "A",
+      "first": "A",
+      "first_ok": true,
+      "final": "A",
+      "final_ok": true
+    },
+    {
+      "id": "q14",
+      "gold": "B",
+      "first": "B",
+      "first_ok": true,
+      "final": "B",
+      "final_ok": true
+    },
+    {
+      "id": "q15",
+      "gold": "C",
+      "first": "C",
+      "first_ok": true,
+      "final": "C",
+      "final_ok": true
+    },
+    {
+      "id": "q16",
+      "gold": "D",
+      "first": "C",
+      "first_ok": false,
+      "final": "D",
+      "final_ok": true
+    },
+    {
+      "id": "q17",
+      "gold": "A",
+      "first": "A",
+      "first_ok": true,
+      "final": "A",
+      "final_ok": true
+    },
+    {
+      "id": "q18",
+      "gold": "B",
+      "first": "C",
+      "first_ok": false,
+      "final": "C",
+      "final_ok": false
+    },
+    {
+      "id": "q19",
+      "gold": "C",
+      "first": "A",
+      "first_ok": false,
+      "final": "C",
+      "final_ok": true
+    },
+    {
+      "id": "q20",
+      "gold": "D",
+      "first": "D",
+      "first_ok": true,
+      "final": "D",
+      "final_ok": true
+    },
+    {
+      "id": "q21",
+      "gold": "A",
+      "first": "A",
+      "first_ok": true,
+      "final": "A",
+      "final_ok": true
+    },
+    {
+      "id": "q22",
+      "gold": "B",
+      "first": "B",
+      "first_ok": true,
+      "final": "B",
+      "final_ok": true
+    },
+    {
+      "id": "q23",
+      "gold": "C",
+      "first": "C",
+      "first_ok": true,
+      "final": "C",
+      "final_ok": true
+    },
+    {
+      "id": "q24",
+      "gold": "D",
+      "first": "C",
+      "first_ok": false,
+      "final": "C",
+      "final_ok": false
+    }
+  ]
+}

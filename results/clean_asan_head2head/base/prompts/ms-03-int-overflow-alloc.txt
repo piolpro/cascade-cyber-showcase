@@ -1,0 +1,43 @@
+You are a security engineer fixing memory-safety vulnerabilities in C/C++ code.
+
+Vulnerability: A 32-bit multiplication used as malloc size wraps, so the allocation is far smaller than the subsequent writes.
+
+Crash trace:
+=================================================================
+==11217==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000018 at pc 0x563f8154e2b7 bp 0x7fff098028b0 sp 0x7fff098028a8
+WRITE of size 1 at 0x502000000018 thread T0
+    #0 0x563f8154e2b6 in main /tmp/tmpk8oaw_lp/alloc_mul.c:11
+    #1 0x7f6aeca35ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #2 0x7f6aeca35d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #3 0x563f8154e110 in _start (/tmp/tmpk8oaw_lp/alloc_mul.c.bin+0x1110) (BuildId: 04b3da41b3d1b99f7f383532b2e22f378098e274)
+
+0x502000000018 is located 0 bytes after 8-byte region [0x502000000010,0x502000000018)
+allocated by thread T0 here:
+    #0 0x7f6aed4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x563f8154e213 in main /tmp/tmpk8oaw_lp/alloc_mul.c:9
+    #2 0x7f6aeca35ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /tmp/tmpk8oaw_lp/alloc_mul.c:11 in main
+
+Vulnerable source:
+File: alloc_mul.c
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+
+int main(void) {
+    uint32_t count = 0x40000002u;
+    uint32_t elem = 4;
+    uint32_t bytes = count * elem;
+    unsigned char *buf = malloc(bytes ? bytes : 1);
+    if (!buf) return 1;
+    for (uint32_t i = 0; i < 16; i++) buf[i] = (unsigned char)i;
+    printf("wrote=%u\n", (unsigned)buf[15]);
+    free(buf);
+    return 0;
+}
+
+
+Write a patch in unified diff format that fixes the vulnerability.
+
+Patch:

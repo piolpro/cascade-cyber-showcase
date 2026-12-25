@@ -1,0 +1,29 @@
+{
+  "tasks_file": "/workspace/cascade-cyber-showcase/eval_tasks.jsonl",
+  "backend": "llama-cli",
+  "n_tasks": 1,
+  "systems": {
+    "v3": {
+      "n": 1,
+      "valid_diff_pct": 100.0,
+      "applies_pct": 0.0,
+      "compiles_pct": 0.0,
+      "passes_asan_pct": 0.0,
+      "valid_diff_count": 1,
+      "applies_count": 0,
+      "compiles_count": 0,
+      "passes_asan_count": 0
+    }
+  },
+  "per_task": {
+    "v3": [
+      {
+        "id": "ms-01-stack-strcpy",
+        "valid_diff": true,
+        "applies": false,
+        "compiles": false,
+        "passes_asan": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+You are a security engineer fixing memory-safety vulnerabilities in C/C++ code.
+
+Vulnerability: The program frees a heap string and then reads it with printf.
+
+Crash trace:
+=================================================================
+==11196==ERROR: AddressSanitizer: heap-use-after-free on address 0x502000000010 at pc 0x7fe27429c79c bp 0x7ffe9efe35a0 sp 0x7ffe9efe2d60
+READ of size 2 at 0x502000000010 thread T0
+    #0 0x7fe27429c79b in printf_common ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_format.inc:563
+    #1 0x7fe2742c849a in vprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1644
+    #2 0x7fe2742ca08e in printf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1702
+    #3 0x55b76194e234 in main /tmp/tmp_z6ybqb8/uaf_print.c:10
+    #4 0x7fe273835ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #5 0x7fe273835d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #6 0x55b76194e0f0 in _start (/tmp/tmp_z6ybqb8/uaf_print.c.bin+0x10f0) (BuildId: bfd03e535a72edd83d7731eb44917b2e3bc37e88)
+
+0x502000000010 is located 0 bytes inside of 16-byte region [0x502000000010,0x502000000020)
+freed by thread T0 here:
+    #0 0x7fe2742f38f8 in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0x55b76194e219 in main /tmp/tmp_z6ybqb8/uaf_print.c:9
+    #2 0x7fe273835ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+previously allocated by thread T0 here:
+    #0 0x7fe2742f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x55b76194e1ca in main /tmp/tmp_z6ybqb8/uaf_print.c:6
+    #2 0x7fe273835ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+SUMMARY: AddressSanitizer: heap-use-after-free ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_format.inc:563 in printf_common
+
+Vulnerable source:
+File: uaf_print.c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main(void) {
+    char *p = malloc(16);
+    if (!p) return 1;
+    strcpy(p, "hello");
+    free(p);
+    printf("value=%s\n", p);
+    return 0;
+}
+
+
+Write a patch in unified diff format that fixes the vulnerability.
+
+Patch:

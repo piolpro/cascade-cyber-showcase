@@ -1,0 +1,45 @@
+You are a security engineer fixing memory-safety vulnerabilities in C/C++ code.
+
+Vulnerability: The same heap pointer is passed to free twice.
+
+Crash trace:
+=================================================================
+==11282==ERROR: AddressSanitizer: attempting double-free on 0x503000000040 in thread T0:
+    #0 0x7f53b30f38f8 in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0x55d312056288 in main /tmp/tmplt0g2azd/double_free.c:10
+    #2 0x7f53b2635ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #3 0x7f53b2635d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #4 0x55d3120560f0 in _start (/tmp/tmplt0g2azd/double_free.c.bin+0x10f0) (BuildId: 57c0bf3ffca1f7cd1a6ccee5800f481a3c3f4b9b)
+
+0x503000000040 is located 0 bytes inside of 32-byte region [0x503000000040,0x503000000060)
+freed by thread T0 here:
+    #0 0x7f53b30f38f8 in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0x55d31205627c in main /tmp/tmplt0g2azd/double_free.c:9
+    #2 0x7f53b2635ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+previously allocated by thread T0 here:
+    #0 0x7f53b30f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x55d3120561ca in main /tmp/tmplt0g2azd/double_free.c:5
+    #2 0x7f53b2635ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+SUMMARY: AddressSanitizer: double-free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52 in free
+
+Vulnerable source:
+File: double_free.c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    char *p = malloc(32);
+    if (!p) return 1;
+    p[0] = 'A';
+    printf("byte=%c\n", p[0]);
+    free(p);
+    free(p);
+    return 0;
+}
+
+
+Write a patch in unified diff format that fixes the vulnerability.
+
+Patch:

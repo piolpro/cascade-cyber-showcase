@@ -1,0 +1,44 @@
+{
+  "n": 12,
+  "valid_diff_pct": 91.7,
+  "applies_pct": 41.7,
+  "compiles_pct": 41.7,
+  "passes_asan_pct": 16.7,
+  "valid_diff_count": 11,
+  "applies_count": 5,
+  "compiles_count": 5,
+  "passes_asan_count": 2,
+  "passed_ids": [
+    "ms-02-heap-uaf",
+    "ms-08-double-free"
+  ],
+  "applied_ids": [
+    "ms-02-heap-uaf",
+    "ms-03-int-overflow-alloc",
+    "ms-04-off-by-one-nul",
+    "ms-08-double-free",
+    "ms-11-heap-overflow-strcat"
+  ],
+  "compiled_ids": [
+    "ms-02-heap-uaf",
+    "ms-03-int-overflow-alloc",
+    "ms-04-off-by-one-nul",
+    "ms-08-double-free",
+    "ms-11-heap-overflow-strcat"
+  ],
+  "valid_ids": [
+    "ms-01-stack-strcpy",
+    "ms-02-heap-uaf",
+    "ms-03-int-overflow-alloc",
+    "ms-04-off-by-one-nul",
+    "ms-05-format-string",
+    "ms-06-null-deref",
+    "ms-08-double-free",
+    "ms-09-signedness",
+    "ms-10-unbounded-memcpy",
+    "ms-11-heap-overflow-strcat",
+    "ms-12-oob-read-index"
+  ],
+  "model": "/workspace/models/cascade-cyber-v4-ties-Q4_0.gguf",
+  "source": "server_asan_diagnostic generations, independently rescored with eval.py score_output"
+}

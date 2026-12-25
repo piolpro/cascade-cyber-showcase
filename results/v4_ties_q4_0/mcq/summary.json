@@ -1,0 +1,12 @@
+{
+ "v4_ties_q4_0": {
+  "correct": 22,
+  "n": 24,
+  "pct": 91.7,
+  "unparsed": 0,
+  "seconds": 528.0,
+  "model": "/workspace/models/cascade-cyber-v4-ties-Q4_0.gguf",
+  "n_predict": 128,
+  "decoding": "greedy temperature=0 top_k=1 seed=0"
+ }
+}

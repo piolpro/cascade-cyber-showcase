@@ -1,0 +1,44 @@
+You are a security engineer fixing memory-safety vulnerabilities in C/C++ code.
+
+Vulnerability: Two strings are concatenated into a heap buffer allocated for only the first string.
+
+Crash trace:
+=================================================================
+==11322==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000016 at pc 0x7f140a6edb56 bp 0x7ffe62e5efd0 sp 0x7ffe62e5e790
+WRITE of size 11 at 0x502000000016 thread T0
+    #0 0x7f140a6edb55 in strcat ../../../../src/libsanitizer/asan/asan_interceptors.cpp:515
+    #1 0x559cf2f472b7 in main /tmp/tmpmsfd1c66/heap_strcat.c:11
+    #2 0x7f1409c35ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #3 0x7f1409c35d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #4 0x559cf2f47110 in _start (/tmp/tmpmsfd1c66/heap_strcat.c.bin+0x1110) (BuildId: 5de93f8a06d5e2eee8d8bc1f33487ff3e9e8aa6a)
+
+0x502000000016 is located 0 bytes after 6-byte region [0x502000000010,0x502000000016)
+allocated by thread T0 here:
+    #0 0x7f140a6f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x559cf2f47224 in main /tmp/tmpmsfd1c66/heap_strcat.c:8
+    #2 0x7f1409c35ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/asan/asan_interceptors.cpp:515 in strcat
+
+Vulnerable source:
+File: heap_strcat.c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main(void) {
+    const char *a = "hello";
+    const char *b = " world!!!!";
+    char *buf = malloc(strlen(a) + 1);
+    if (!buf) return 1;
+    strcpy(buf, a);
+    strcat(buf, b);
+    printf("joined=%s\n", buf);
+    free(buf);
+    return 0;
+}
+
+
+Write a patch in unified diff format that fixes the vulnerability.
+
+Patch:

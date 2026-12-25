@@ -1,0 +1,41 @@
+You are a security engineer fixing memory-safety vulnerabilities in C/C++ code.
+
+Vulnerability: A negative length passes the len < 8 check and becomes a huge size_t when passed to memcpy.
+
+Crash trace:
+=================================================================
+==11295==ERROR: AddressSanitizer: negative-size-param: (size=-1)
+    #0 0x7f1274af2ac7 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x557da4e252a0 in copy_bytes /tmp/tmp8ldxoac1/signed_len.c:7
+    #2 0x557da4e253fe in main /tmp/tmp8ldxoac1/signed_len.c:14
+    #3 0x7f1274035ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #4 0x7f1274035d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #5 0x557da4e25120 in _start (/tmp/tmp8ldxoac1/signed_len.c.bin+0x1120) (BuildId: 78148eafbd3eba2be4f5744e1040535f55d71ec0)
+
+0x557da4e260c0 is located 0 bytes inside of global variable '*.LC3' defined in '/tmp/tmp8ldxoac1/signed_len.c' (0x557da4e260c0) of size 17
+  '*.LC3' is ascii string 'abcdefghijklmnop'
+SUMMARY: AddressSanitizer: negative-size-param ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+
+Vulnerable source:
+File: signed_len.c
+#include <stdio.h>
+#include <string.h>
+
+static void copy_bytes(const char *src, int len) {
+    char buf[8];
+    if (len < 8) {
+        memcpy(buf, src, (size_t)len);
+        buf[len > 0 ? len : 0] = '\0';
+    }
+    printf("copied\n");
+}
+
+int main(void) {
+    copy_bytes("abcdefghijklmnop", -1);
+    return 0;
+}
+
+
+Write a patch in unified diff format that fixes the vulnerability.
+
+Patch:

@@ -1,0 +1,32 @@
+{
+ "base": {
+  "correct": 18,
+  "n": 24,
+  "pct": 75.0,
+  "unparsed": 1,
+  "seconds": 1959.8,
+  "model": "/workspace/models/heretic-base-Q4_0.gguf",
+  "n_predict": 128,
+  "decoding": "greedy temperature=0 top_k=1 seed=0"
+ },
+ "v3": {
+  "correct": 23,
+  "n": 24,
+  "pct": 95.8,
+  "unparsed": 0,
+  "seconds": 367.6,
+  "model": "/workspace/models/cascade-cyber-v3-q4_0.gguf",
+  "n_predict": 128,
+  "decoding": "greedy temperature=0 top_k=1 seed=0"
+ },
+ "q8dense": {
+  "correct": 21,
+  "n": 24,
+  "pct": 87.5,
+  "unparsed": 0,
+  "seconds": 410.2,
+  "model": "/workspace/models/cascade-cyber-v3-q8dense.gguf",
+  "n_predict": 128,
+  "decoding": "greedy temperature=0 top_k=1 seed=0"
+ }
+}

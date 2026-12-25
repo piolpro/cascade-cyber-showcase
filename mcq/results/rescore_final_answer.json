@@ -1,0 +1,17 @@
+{
+ "base": {
+  "first_letter": 18,
+  "final_answer": 21,
+  "n": 24
+ },
+ "v3": {
+  "first_letter": 23,
+  "final_answer": 22,
+  "n": 24
+ },
+ "q8dense": {
+  "first_letter": 21,
+  "final_answer": 21,
+  "n": 24
+ }
+}

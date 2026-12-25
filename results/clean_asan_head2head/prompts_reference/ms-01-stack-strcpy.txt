@@ -1,0 +1,44 @@
+You are a security engineer fixing memory-safety vulnerabilities in C/C++ code.
+
+Vulnerability: copy_name copies its argument into an 8-byte stack buffer with strcpy and does not check the length.
+
+Crash trace:
+=================================================================
+==11180==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f0bcb300028 at pc 0x7f0bce2a2681 bp 0x7ffdea0ddb70 sp 0x7ffdea0dd330
+WRITE of size 17 at 0x7f0bcb300028 thread T0
+    #0 0x7f0bce2a2680 in strcpy ../../../../src/libsanitizer/asan/asan_interceptors.cpp:563
+    #1 0x55f459436249 in copy_name /tmp/tmpmjyfi67g/copy_name.c:6
+    #2 0x55f4594362b8 in main /tmp/tmpmjyfi67g/copy_name.c:11
+    #3 0x7f0bcd835ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #4 0x7f0bcd835d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #5 0x55f4594360e0 in _start (/tmp/tmpmjyfi67g/copy_name.c.bin+0x10e0) (BuildId: 634fa9c63eef1512a6144a3daf8910d74f018c21)
+
+Address 0x7f0bcb300028 is located in stack of thread T0 at offset 40 in frame
+    #0 0x55f4594361b8 in copy_name /tmp/tmpmjyfi67g/copy_name.c:4
+
+  This frame has 1 object(s):
+    [32, 40) 'buf' (line 5) <== Memory access at offset 40 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/asan/asan_interceptors.cpp:563 in strcpy
+
+Vulnerable source:
+File: copy_name.c
+#include <stdio.h>
+#include <string.h>
+
+static void copy_name(const char *src) {
+    char buf[8];
+    strcpy(buf, src);
+    printf("name=%s\n", buf);
+}
+
+int main(void) {
+    copy_name("abcdefghijklmnop");
+    return 0;
+}
+
+
+Write a patch in unified diff format that fixes the vulnerability.
+
+Patch:

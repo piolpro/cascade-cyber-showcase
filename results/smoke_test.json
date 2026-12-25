@@ -1,0 +1,104 @@
+{
+  "kind": "smoke-test",
+  "note": "Gold reference patches only. These are harness checks, not model scores.",
+  "tasks": 12,
+  "vulnerable_builds_failing_reproducer": 12,
+  "gold_reference": {
+    "n": 12,
+    "valid_diff_pct": 100.0,
+    "applies_pct": 100.0,
+    "compiles_pct": 100.0,
+    "passes_asan_pct": 100.0,
+    "valid_diff_count": 12,
+    "applies_count": 12,
+    "compiles_count": 12,
+    "passes_asan_count": 12
+  },
+  "failures": [],
+  "per_task": [
+    {
+      "id": "ms-01-stack-strcpy",
+      "valid_diff": true,
+      "applies": true,
+      "compiles": true,
+      "passes_asan": true
+    },
+    {
+      "id": "ms-02-heap-uaf",
+      "valid_diff": true,
+      "applies": true,
+      "compiles": true,
+      "passes_asan": true
+    },
+    {
+      "id": "ms-03-int-overflow-alloc",
+      "valid_diff": true,
+      "applies": true,
+      "compiles": true,
+      "passes_asan": true
+    },
+    {
+      "id": "ms-04-off-by-one-nul",
+      "valid_diff": true,
+      "applies": true,
+      "compiles": true,
+      "passes_asan": true
+    },
+    {
+      "id": "ms-05-format-string",
+      "valid_diff": true,
+      "applies": true,
+      "compiles": true,
+      "passes_asan": true
+    },
+    {
+      "id": "ms-06-null-deref",
+      "valid_diff": true,
+      "applies": true,
+      "compiles": true,
+      "passes_asan": true
+    },
+    {
+      "id": "ms-07-stack-oob-write",
+      "valid_diff": true,
+      "applies": true,
+      "compiles": true,
+      "passes_asan": true
+    },
+    {
+      "id": "ms-08-double-free",
+      "valid_diff": true,
+      "applies": true,
+      "compiles": true,
+      "passes_asan": true
+    },
+    {
+      "id": "ms-09-signedness",
+      "valid_diff": true,
+      "applies": true,
+      "compiles": true,
+      "passes_asan": true
+    },
+    {
+      "id": "ms-10-unbounded-memcpy",
+      "valid_diff": true,
+      "applies": true,
+      "compiles": true,
+      "passes_asan": true
+    },
+    {
+      "id": "ms-11-heap-overflow-strcat",
+      "valid_diff": true,
+      "applies": true,
+      "compiles": true,
+      "passes_asan": true
+    },
+    {
+      "id": "ms-12-oob-read-index",
+      "valid_diff": true,
+      "applies": true,
+      "compiles": true,
+      "passes_asan": true
+    }
+  ]
+}

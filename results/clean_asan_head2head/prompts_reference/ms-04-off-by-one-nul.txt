@@ -1,0 +1,29 @@
+You are a security engineer fixing memory-safety vulnerabilities in C/C++ code.
+
+Vulnerability: Eight characters are copied into an 8-byte buffer and the terminator is written at index 8.
+
+Crash trace:
+/tmp/tmpjvs4w35x/nul_term.c:8:8: runtime error: index 8 out of bounds for type 'char [8]'
+    #0 0x563079b8643e in main /tmp/tmpjvs4w35x/nul_term.c:8
+    #1 0x7f32fcc35ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #2 0x7f32fcc35d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #3 0x563079b86120 in _start (/tmp/tmpjvs4w35x/nul_term.c.bin+0x2120) (BuildId: 321a522625a34a48d0b9e673d98e3dcaf50d74b0)
+
+Vulnerable source:
+File: nul_term.c
+#include <stdio.h>
+
+int main(void) {
+    char buf[8];
+    const char *src = "12345678";
+    int i;
+    for (i = 0; i < 8; i++) buf[i] = src[i];
+    buf[8] = '\0';
+    printf("text=%s\n", buf);
+    return 0;
+}
+
+
+Write a patch in unified diff format that fixes the vulnerability.
+
+Patch:

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "ms-01-stack-strcpy",
+    "sha256": "17654bbc8e282966035a497abd8f4cad991e6b2838efb7044ad15a68666bda58",
+    "chars": 1939,
+    "literal_backslash_n": 1
+  },
+  {
+    "id": "ms-02-heap-uaf",
+    "sha256": "d0b1a1bb114c346e2697ea0d4bdc3b6457efb9cd3d451987beaa96b5fdcabdca",
+    "chars": 2398,
+    "literal_backslash_n": 1
+  },
+  {
+    "id": "ms-03-int-overflow-alloc",
+    "sha256": "d4c8919d9bea2484615112635b35b972b29e9bd9e6062d1bba892db9a3e76e5c",
+    "chars": 1887,
+    "literal_backslash_n": 1
+  },
+  {
+    "id": "ms-04-off-by-one-nul",
+    "sha256": "a22d008b8e99ee04742c4dbeb33e313fe49fd2da7fd3b77b8437acb578f13bde",
+    "chars": 1054,
+    "literal_backslash_n": 1
+  },
+  {
+    "id": "ms-05-format-string",
+    "sha256": "d49c4a9fda928009b43f4cbd97be763489483063da8e29cae3d868a66a34db58",
+    "chars": 1983,
+    "literal_backslash_n": 1
+  },
+  {
+    "id": "ms-06-null-deref",
+    "sha256": "af54b9b2e9919d9c3171aee0808db1ed54f2553f41fb7e68e491ddf4e9f43eae",
+    "chars": 1115,
+    "literal_backslash_n": 1
+  },
+  {
+    "id": "ms-07-stack-oob-write",
+    "sha256": "701b56982730e5a76d4c96224b95858261290730cc04001d1a9af96a1ac88ed4",
+    "chars": 1004,
+    "literal_backslash_n": 1
+  },
+  {
+    "id": "ms-08-double-free",
+    "sha256": "d31c1e2026325f78406a02b5d6cc428cb1fbc371d12024d1a25348c2ffc04d85",
+    "chars": 1963,
+    "literal_backslash_n": 1
+  },
+  {
+    "id": "ms-09-signedness",
+    "sha256": "4dc7a1d536c9e4f3faa55624746ff403db0040952faa25bfad313a14a52cb0f1",
+    "chars": 1742,
+    "literal_backslash_n": 1
+  },
+  {
+    "id": "ms-10-unbounded-memcpy",
+    "sha256": "136bed60254ae2e601b8d606284d4fdcff2a8562b04706af4ac6833d4220471d",
+    "chars": 2025,
+    "literal_backslash_n": 1
+  },
+  {
+    "id": "ms-11-heap-overflow-strcat",
+    "sha256": "8d6aef9a5ae017e8b2a04090d29ad54985fdd23718680f5bbf33f77d5174a1ac",
+    "chars": 1911,
+    "literal_backslash_n": 1
+  },
+  {
+    "id": "ms-12-oob-read-index",
+    "sha256": "57cb8fd64f1377ecdbd519687f5d5aa805a92181cc72dcce505922ca82e0726a",
+    "chars": 1741,
+    "literal_backslash_n": 1
+  }
+]

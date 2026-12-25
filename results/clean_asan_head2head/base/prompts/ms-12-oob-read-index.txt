@@ -1,0 +1,42 @@
+You are a security engineer fixing memory-safety vulnerabilities in C/C++ code.
+
+Vulnerability: An index equal to the array length is used to read a stack array.
+
+Crash trace:
+=================================================================
+==11335==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fdea3700030 at pc 0x563f83c3f280 bp 0x7ffffd233c00 sp 0x7ffffd233bf8
+READ of size 4 at 0x7fdea3700030 thread T0
+    #0 0x563f83c3f27f in at /tmp/tmpqby6z5rd/oob_read.c:5
+    #1 0x563f83c3f408 in main /tmp/tmpqby6z5rd/oob_read.c:10
+    #2 0x7fdea5c35ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #3 0x7fdea5c35d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #4 0x563f83c3f100 in _start (/tmp/tmpqby6z5rd/oob_read.c.bin+0x1100) (BuildId: 98f7282e9a790a8f8e0aef2a703a1d63b9fe7c5d)
+
+Address 0x7fdea3700030 is located in stack of thread T0 at offset 48 in frame
+    #0 0x563f83c3f297 in main /tmp/tmpqby6z5rd/oob_read.c:8
+
+  This frame has 1 object(s):
+    [32, 48) 'a' (line 9) <== Memory access at offset 48 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow /tmp/tmpqby6z5rd/oob_read.c:5 in at
+
+Vulnerable source:
+File: oob_read.c
+#include <stdio.h>
+
+static int at(const int *a, int n, int idx) {
+    (void)n;
+    return a[idx];
+}
+
+int main(void) {
+    int a[4] = {10, 20, 30, 40};
+    printf("item=%d\n", at(a, 4, 4));
+    return 0;
+}
+
+
+Write a patch in unified diff format that fixes the vulnerability.
+
+Patch:

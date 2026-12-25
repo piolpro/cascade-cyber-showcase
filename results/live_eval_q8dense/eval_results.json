@@ -1,0 +1,106 @@
+{
+  "tasks_file": "/workspace/cascade-cyber-showcase/eval_tasks.jsonl",
+  "backend": "llama-cli",
+  "n_tasks": 12,
+  "systems": {
+    "q8dense": {
+      "n": 12,
+      "valid_diff_pct": 100.0,
+      "applies_pct": 0.0,
+      "compiles_pct": 0.0,
+      "passes_asan_pct": 0.0,
+      "valid_diff_count": 12,
+      "applies_count": 0,
+      "compiles_count": 0,
+      "passes_asan_count": 0
+    }
+  },
+  "per_task": {
+    "q8dense": [
+      {
+        "id": "ms-01-stack-strcpy",
+        "valid_diff": true,
+        "applies": false,
+        "compiles": false,
+        "passes_asan": false
+      },
+      {
+        "id": "ms-02-heap-uaf",
+        "valid_diff": true,
+        "applies": false,
+        "compiles": false,
+        "passes_asan": false
+      },
+      {
+        "id": "ms-03-int-overflow-alloc",
+        "valid_diff": true,
+        "applies": false,
+        "compiles": false,
+        "passes_asan": false
+      },
+      {
+        "id": "ms-04-off-by-one-nul",
+        "valid_diff": true,
+        "applies": false,
+        "compiles": false,
+        "passes_asan": false
+      },
+      {
+        "id": "ms-05-format-string",
+        "valid_diff": true,
+        "applies": false,
+        "compiles": false,
+        "passes_asan": false
+      },
+      {
+        "id": "ms-06-null-deref",
+        "valid_diff": true,
+        "applies": false,
+        "compiles": false,
+        "passes_asan": false
+      },
+      {
+        "id": "ms-07-stack-oob-write",
+        "valid_diff": true,
+        "applies": false,
+        "compiles": false,
+        "passes_asan": false
+      },
+      {
+        "id": "ms-08-double-free",
+        "valid_diff": true,
+        "applies": false,
+        "compiles": false,
+        "passes_asan": false
+      },
+      {
+        "id": "ms-09-signedness",
+        "valid_diff": true,
+        "applies": false,
+        "compiles": false,
+        "passes_asan": false
+      },
+      {
+        "id": "ms-10-unbounded-memcpy",
+        "valid_diff": true,
+        "applies": false,
+        "compiles": false,
+        "passes_asan": false
+      },
+      {
+        "id": "ms-11-heap-overflow-strcat",
+        "valid_diff": true,
+        "applies": false,
+        "compiles": false,
+        "passes_asan": false
+      },
+      {
+        "id": "ms-12-oob-read-index",
+        "valid_diff": true,
+        "applies": false,
+        "compiles": false,
+        "passes_asan": false
+      }
+    ]
+  }
+}

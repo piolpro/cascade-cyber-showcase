@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+outputs/
+models/
+
+# model weights
+*.gguf
+*.safetensors
+*.npz
+*.bin
+
+# private drafts (local only, never published)
+dub_application.md
+x_post_draft.md
+
+# raw logs
+*.log
+*.stderr
+results/generations/

@@ -1,0 +1,40 @@
+{
+  "name": "base",
+  "model": "/workspace/models/heretic-base-Q4_0.gguf",
+  "n": 12,
+  "valid": 12,
+  "applies": 1,
+  "compiles": 1,
+  "passes": 0,
+  "seconds": 1549.3,
+  "passed_ids": [],
+  "applied_ids": [
+    "ms-09-signedness"
+  ],
+  "compiled_ids": [
+    "ms-09-signedness"
+  ],
+  "valid_ids": [
+    "ms-01-stack-strcpy",
+    "ms-02-heap-uaf",
+    "ms-03-int-overflow-alloc",
+    "ms-04-off-by-one-nul",
+    "ms-05-format-string",
+    "ms-06-null-deref",
+    "ms-07-stack-oob-write",
+    "ms-08-double-free",
+    "ms-09-signedness",
+    "ms-10-unbounded-memcpy",
+    "ms-11-heap-overflow-strcat",
+    "ms-12-oob-read-index"
+  ],
+  "sampling": {
+    "n_predict": 768,
+    "temperature": 0,
+    "top_k": 1,
+    "seed": 0,
+    "cache_prompt": false
+  },
+  "server_flags": "-t 8 --no-repack -lm mmap -c 4096 -np 1 --no-webui",
+  "prompt_source": "eval.py build_prompt(task) from eval_tasks.jsonl, sent unmodified to /completion"
+}

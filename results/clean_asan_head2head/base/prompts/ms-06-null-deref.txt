@@ -1,0 +1,31 @@
+You are a security engineer fixing memory-safety vulnerabilities in C/C++ code.
+
+Vulnerability: find_value returns NULL for a missing key, and the caller dereferences the result without checking.
+
+Crash trace:
+/tmp/tmpy9xm0yna/lookup.c:11:27: runtime error: load of null pointer of type 'const char'
+    #0 0x55c7f370923a in main /tmp/tmpy9xm0yna/lookup.c:11
+    #1 0x7fb5c7235ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #2 0x7fb5c7235d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #3 0x55c7f37090f0 in _start (/tmp/tmpy9xm0yna/lookup.c.bin+0x10f0) (BuildId: a01e8d9906c265dc2ca977a3c627a7d06b0c1780)
+
+Vulnerable source:
+File: lookup.c
+#include <stdio.h>
+#include <string.h>
+
+static const char *find_value(const char *key) {
+    if (strcmp(key, "present") == 0) return "ok";
+    return NULL;
+}
+
+int main(void) {
+    const char *v = find_value("missing");
+    printf("value=%c\n", v[0]);
+    return 0;
+}
+
+
+Write a patch in unified diff format that fixes the vulnerability.
+
+Patch:

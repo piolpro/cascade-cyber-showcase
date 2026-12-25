@@ -1,0 +1,44 @@
+You are a security engineer fixing memory-safety vulnerabilities in C/C++ code.
+
+Vulnerability: memcpy copies a caller-supplied length into an 8-byte stack buffer without clamping.
+
+Crash trace:
+=================================================================
+==11308==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f4490900028 at pc 0x7f44938f27ef bp 0x7fffec7bd600 sp 0x7fffec7bcdc0
+WRITE of size 16 at 0x7f4490900028 thread T0
+    #0 0x7f44938f27ee in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x5638b0b8a261 in copy_into /tmp/tmptbhducgo/memcpy_len.c:6
+    #2 0x5638b0b8a307 in main /tmp/tmptbhducgo/memcpy_len.c:11
+    #3 0x7f4492e35ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #4 0x7f4492e35d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #5 0x5638b0b8a0f0 in _start (/tmp/tmptbhducgo/memcpy_len.c.bin+0x10f0) (BuildId: b1d67b795063c2f876bef220229a66f6ff2cee1a)
+
+Address 0x7f4490900028 is located in stack of thread T0 at offset 40 in frame
+    #0 0x5638b0b8a1c8 in copy_into /tmp/tmptbhducgo/memcpy_len.c:4
+
+  This frame has 1 object(s):
+    [32, 40) 'buf' (line 5) <== Memory access at offset 40 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+
+Vulnerable source:
+File: memcpy_len.c
+#include <stdio.h>
+#include <string.h>
+
+static void copy_into(const char *src, size_t n) {
+    char buf[8];
+    memcpy(buf, src, n);
+    printf("first=%c\n", buf[0]);
+}
+
+int main(void) {
+    copy_into("0123456789abcdef", 16);
+    return 0;
+}
+
+
+Write a patch in unified diff format that fixes the vulnerability.
+
+Patch:

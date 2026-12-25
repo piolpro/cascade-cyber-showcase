@@ -1,0 +1,20 @@
+{
+  "name": "v4_ties_q4_0_server_diagnostic",
+  "note": "Diagnostic. Same server /completion settings as stage2_asan.py. Not the eval.py gate.",
+  "n": 12,
+  "valid": 11,
+  "applies": 5,
+  "compiles": 5,
+  "passes": 2,
+  "passed_ids": [
+    "ms-02-heap-uaf",
+    "ms-08-double-free"
+  ],
+  "applied_ids": [
+    "ms-02-heap-uaf",
+    "ms-03-int-overflow-alloc",
+    "ms-04-off-by-one-nul",
+    "ms-08-double-free",
+    "ms-11-heap-overflow-strcat"
+  ]
+}
