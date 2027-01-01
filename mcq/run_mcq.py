@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Greedy multiple-choice QA benchmark. Each question is one raw completion prompt.
 The model's answer is the first standalone letter A-D in the generated text."""
-import argparse, json, re, subprocess, tempfile, os, time
+import argparse, json, re, subprocess, tempfile, os, sys, time
 
 PROMPT = (
     "Answer the following multiple-choice question about C/C++ memory safety and security.\n"
@@ -35,6 +35,8 @@ def main():
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     qs = [json.loads(l) for l in open(a.questions) if l.strip()]
+    if not qs:
+        ap.error("Question file contains no questions.")
     os.makedirs(a.out, exist_ok=True)
     summary = {}
     for spec in a.model:
@@ -44,6 +46,8 @@ def main():
         for q in qs:
             prompt = PROMPT.format(question=q["question"], **q["choices"])
             text, rc = generate(a.binary, path, prompt, a.threads, a.n_predict, a.timeout)
+            if rc != 0:
+                sys.exit(f"{name} {q['id']}: generator exited with status {rc}; not scoring partial output")
             m = LETTER_RE.search(text.replace("</think>", " "))
             pred = m.group(1) if m else None
             rows.append(dict(id=q["id"], gold=q["answer"], pred=pred, correct=pred == q["answer"], rc=rc, output=text))
